@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Takeaway Ordering Assistant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one calm reading column, a chat mock-up as the centrepiece, a short form at the end. Teal from Hill Square. */
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --ink:#16231f; --muted:#5a6b65; --line:#dbe4e0;
+  --accent:#0f7b6c; --accent-ink:#ffffff; --accent-soft:#e1f2ee;
+  --bubble-in:#ffffff; --bubble-out:#d9f3e3; --warn:#8a5a00; --warn-bg:#fff4d6;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1815; --surface:#16231f; --ink:#e6efeb; --muted:#9db0a9; --line:#27382f;
+  --accent:#4cc3ae; --accent-ink:#06201a; --accent-soft:#17342d;
+  --bubble-in:#1d2d28; --bubble-out:#1c4a3a; --warn:#f0c76a; --warn-bg:#3a2e12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1815; --surface:#16231f; --ink:#e6efeb; --muted:#9db0a9; --line:#27382f;
+  --accent:#4cc3ae; --accent-ink:#06201a; --accent-soft:#17342d;
+  --bubble-in:#1d2d28; --bubble-out:#1c4a3a; --warn:#f0c76a; --warn-bg:#3a2e12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto;padding-block:40px 64px}
+h1,h2{font-family:var(--head);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700}
+h2{font-size:1.4rem;font-weight:700;margin-top:48px}
+h3{font-family:var(--head);font-size:1.05rem;margin:0 0 4px}
+p{margin:12px 0 0;max-width:65ch}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{font-size:1.12rem;color:var(--muted)}
+.status{margin-top:20px;background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.chat{margin-top:20px;background:var(--accent-soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:.95rem;line-height:1.45;box-shadow:0 1px 0 var(--line);min-width:0}
+.msg.in{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:3px}
+.msg.out{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:3px}
+.msg ol{margin:6px 0;padding-left:1.3em}
+.who{font-size:.72rem;color:var(--muted);margin-bottom:2px;font-weight:600}
+.cmd{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:8px 16px;margin-top:16px;align-items:baseline}
+.cmd code{font-family:ui-monospace,Menlo,monospace;background:var(--accent-soft);padding:3px 8px;border-radius:6px;font-size:.9rem;width:max-content;max-width:100%}
+.cmd span{color:var(--muted);font-size:.95rem}
+@media(max-width:520px){.cmd{grid-template-columns:1fr}}
+ul.plain{margin:12px 0 0;padding-left:1.2em;max-width:65ch}
+ul.plain li{margin:6px 0}
+form{margin-top:20px;display:flex;flex-direction:column;gap:22px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 18px;cursor:pointer}
+.copyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--muted);font-size:.9rem}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Hill Square · Proposal for your takeaway</div>
+  <h1>Orders from your regular customers, taken by WhatsApp</h1>
+  <p class="lead">Your regular customers order by sending one message and picking dishes by number. You see a clear order, and you stay in control of the menu and the timing.</p>
+  <div class="status"><strong>Draft for you to check.</strong> Nothing is live yet. Please read it and tell us what to change in the questions at the end.</div>
+
+  <h2>What it does for you</h2>
+  <div class="cards">
+    <div class="card"><h3>Fewer calls in the rush</h3><p>Regular customers order on WhatsApp, so the phone rings less while the kitchen is busy.</p></div>
+    <div class="card"><h3>Clear, checked orders</h3><p>Every order is read back to the customer before it reaches you, so there are fewer mistakes.</p></div>
+    <div class="card"><h3>You control the menu</h3><p>Switch dishes off when ingredients run out, with one WhatsApp message.</p></div>
+  </div>
+
+  <h2>How a regular customer orders</h2>
+  <p>Customers you invite are registered with their phone number. When they send "order", they see the dishes they order most, and reply with the numbers.</p>
+  <div class="chat" role="img" aria-label="Example WhatsApp conversation between a customer and the assistant">
+    <div class="msg out"><div class="who">Customer</div>order</div>
+    <div class="msg in"><div class="who">Assistant</div>Hi Mei! Your usual dishes:
+      <ol><li>Sweet and sour chicken</li><li>Egg fried rice</li><li>Beef in black bean sauce</li><li>Spring rolls</li><li>…</li></ol>
+      Reply with the numbers, like "1, 3, 4", or use this link for the full menu.</div>
+    <div class="msg out"><div class="who">Customer</div>1, 3, 4</div>
+    <div class="msg in"><div class="who">Assistant</div>Your order: Sweet and sour chicken, Beef in black bean sauce, Spring rolls. Allergies: none saved. Collection or delivery? Reply YES to confirm.</div>
+    <div class="msg out"><div class="who">Customer</div>yes, collection</div>
+    <div class="msg in"><div class="who">Assistant</div>Sent to the shop. We will message you when it is accepted.</div>
+  </div>
+  <p>The confirmed order goes to the customer and to you by WhatsApp. A customer who wants something new uses the link to see the full menu.</p>
+
+  <h2>Your menu</h2>
+  <ul class="plain">
+    <li>You send us your printed menu. We set up the online menu from it and send it back for you to check before it is used.</li>
+    <li>The dish numbers match your printed menu.</li>
+    <li>Allergen notes are only what you write for each dish. The assistant never guesses what a dish contains.</li>
+  </ul>
+
+  <h2>You run the menu by WhatsApp</h2>
+  <p>Only your own registered number can do this.</p>
+  <div class="cmd">
+    <code>menu</code><span>Shows the dishes that are switched off now.</span>
+    <code>out 12, 15</code><span>Switches those dishes off. They disappear from customers' lists.</span>
+    <code>back 12</code><span>Switches a dish back on. <code style="display:inline;padding:2px 6px">back all</code> turns everything on.</span>
+  </div>
+
+  <h2>Orders when you are closed</h2>
+  <ul class="plain">
+    <li>Customers can still send an order outside opening hours. It is marked as a pre-order.</li>
+    <li>The assistant tells them the shop is closed and that you will confirm the collection or delivery time. It never promises a time.</li>
+    <li>You confirm or change the time, and the customer is told.</li>
+  </ul>
+
+  <h2>What we keep about customers</h2>
+  <ul class="plain">
+    <li>Name and WhatsApp number.</li>
+    <li>The last 3 orders, and the list of dishes they have ordered.</li>
+    <li>A delivery address, only if they ask for delivery.</li>
+    <li>Allergies, only if the customer chooses to save them when ordering. They can change or remove them at any time.</li>
+    <li>No payment details. Customers pay in the shop.</li>
+  </ul>
+  <p>Customers join by your invitation, using a QR code. Our privacy page will say what is kept and why.</p>
+
+  <h2>Please tell us</h2>
+  <p>Tick your choices. Then press the button to copy your answers and send them to us on WhatsApp or by email.</p>
+  <form id="f" onsubmit="return false">
+    <fieldset>
+      <legend>1. When a dish is switched off, should it come back on the next morning?</legend>
+      <label class="opt"><input type="radio" name="q1" value="Dishes come back on automatically each morning"><span>Yes, everything comes back on each morning</span></label>
+      <label class="opt"><input type="radio" name="q1" value="Dishes stay off until I switch them on"><span>No, they stay off until I switch them on</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Who adds a new dish to the menu?</legend>
+      <label class="opt"><input type="radio" name="q2" value="I send new dishes to Hill Square"><span>I send it to Hill Square and they add it</span></label>
+      <label class="opt"><input type="radio" name="q2" value="I add new dishes by WhatsApp, switched off until I turn them on"><span>I add it by WhatsApp. It starts switched off until I turn it on</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. If I do not answer a pre-order when I open, what should happen?</legend>
+      <label class="opt"><input type="radio" name="q3" value="Pre-orders wait for me"><span>It waits for me to confirm</span></label>
+      <label class="opt"><input type="radio" name="q3" value="Pre-orders are confirmed automatically for collection at opening"><span>It is confirmed for collection when I open</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>4. What do you offer?</legend>
+      <label class="opt"><input type="checkbox" name="q4" value="Collection"><span>Collection</span></label>
+      <label class="opt"><input type="checkbox" name="q4" value="Delivery"><span>Delivery</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>5. Opening hours, and the WhatsApp number(s) that should receive orders</legend>
+      <textarea id="q5" rows="3" placeholder="For example: Tue to Sun, 5pm to 10pm. Orders to 07…"></textarea>
+    </fieldset>
+    <fieldset>
+      <legend>6. Anything you would change?</legend>
+      <textarea id="q6" rows="3"></textarea>
+    </fieldset>
+    <div class="copyrow">
+      <button type="button" id="copy">Copy my answers</button>
+      <span class="note" id="msg" role="status"></span>
+    </div>
+    <textarea id="out" rows="8" readonly hidden aria-label="Your answers"></textarea>
+  </form>
+
+  <footer>Prepared by Hill Square IT Consulting &amp; Support, 2 December 2026. A proposal only: dishes, prices and timings are set up with you before anything goes live.</footer>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('f'),out=document.getElementById('out'),msg=document.getElementById('msg');
+  function answers(){
+    var L=['Takeaway assistant: my answers'];
+    ['q1','q2','q3'].forEach(function(n,i){var c=f.querySelector('input[name='+n+']:checked');L.push((i+1)+'. '+(c?c.value:'(no answer)'));});
+    var d=[].slice.call(f.querySelectorAll('input[name=q4]:checked')).map(function(x){return x.value;});
+    L.push('4. '+(d.length?d.join(' and '):'(no answer)'));
+    L.push('5. '+(document.getElementById('q5').value.trim()||'(no answer)'));
+    var c=document.getElementById('q6').value.trim(); if(c)L.push('6. '+c);
+    return L.join('\n');
+  }
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=answers(); out.value=t; out.hidden=false;
+    function fallback(){out.select();msg.textContent='Select and copy the text below, then send it to us.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied. Paste it into WhatsApp or an email to us.';},fallback);
+    } else fallback();
+  });
+})();
+</script>
+
+</body>
+</html>
