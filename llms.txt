@@ -16,7 +16,7 @@
 - [Home](https://hillsqr.com/): overview, client testimonial, show case and areas covered
 - [Services](https://hillsqr.com/services.html): all services and frequently asked questions
 - [About](https://hillsqr.com/about.html): company overview, principles and the meaning of the name
-- [AI Assistant for B&Bs](https://hillsqr.com/bnb-assistant.html): answers guest enquiries by WhatsApp, chat and phone, summarises them for the owner, and helps registered guests with check-in details
+- [AI Assistant for B&Bs](https://hillsqr.com/use-case/bnb-assistant.html): answers guest enquiries by WhatsApp, chat and phone, summarises them for the owner, and helps registered guests with check-in details
 - [24/7 Missed Call Assistant](https://hillsqr.com/missed-call-assistant.html): handles calls the business cannot answer, captures the enquiry and sends a summary
 - [Facebook + Google updates](https://hillsqr.com/facebook-google-updates.html): repurposes Facebook updates for a Google Business Profile
 - [Do I need an AI assistant?](https://hillsqr.com/ai-assistant-check.html): a 2-minute yes/no check for small businesses, with an option to try the Missed Call Assistant
