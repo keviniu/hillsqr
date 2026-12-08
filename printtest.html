@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Receipt printer test</title>
+<style>
+:root{--ink:#231A14;--bg:#F6F3EE;--card:#fff;--line:#d9d2c8;--ok:#1e7e34;--bad:#b3261e;--accent:#1a4f8a}
+@media (prefers-color-scheme:dark){:root{--ink:#EEE8E0;--bg:#1d1a17;--card:#2a2622;--line:#4a443d;--accent:#8db7ee}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+button,select{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.s{font-size:.9rem;opacity:.8}
+#log{white-space:pre-wrap;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:60px}
+</style></head><body><main>
+<h1>Receipt printer test</h1>
+<p class="s">For trying a receipt printer from this device. Nothing is stored or sent anywhere.</p>
+
+<div class="card"><h2>Test 1: print from the browser</h2>
+<p class="s">Works with any printer installed on this computer. In the print dialog choose the receipt printer, set margins to None and scale to 100%.</p>
+<div class="row"><label>Paper <select id="w"><option value="80">80 mm</option><option value="58">58 mm</option></select></label>
+<button class="p" id="b1">Print sample ticket</button></div></div>
+
+<div class="card"><h2>Test 2: print straight to a USB printer (WebUSB)</h2>
+<p class="s">Chrome or Edge only. On Android this can work with no driver. On Windows it only works if the printer is not already claimed by its driver.</p>
+<div class="row"><button id="b2">Connect USB printer</button><button class="p" id="b3" disabled>Print test ticket</button></div></div>
+
+<div class="card"><h2>Result</h2><div id="log">Nothing tried yet.</div>
+<p class="s">Browser: <span id="ua"></span></p></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},logEl=$("log"),first=true;
+function log(m){if(first){logEl.textContent="";first=false}logEl.textContent+=m+"\n"}
+$("ua").textContent=navigator.userAgent+(navigator.usb?" | WebUSB available":" | WebUSB not available");
+var items=[[2,"( 11A ) Won Ton Soup",""],[1,"( 61 ) Beef with Mange Tout & Bamboo Shoots",""],[1,"( 129 ) Fried Rice Noodles (Singapore Style)","no prawns"]];
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function html(w){var h='<div class="c big">#TEST-001</div><div class="c">COLLECTION at 18:30</div><hr>';
+items.forEach(function(i){h+='<div class="l"><b>'+i[0]+' x</b> '+esc(i[1])+'</div>'+(i[2]?'<div class="o">'+esc(i[2])+'</div>':'')});
+h+='<hr><div class="l"><b>Total £19.30</b> (pay in the shop)</div><hr><div class="l">Test Customer 07000 000000</div><div class="c s">Ordered at 17:50</div>';
+var pw=w==="58"?"48mm":"74mm";
+return '<!doctype html><meta charset="utf-8"><style>@page{size:'+w+'mm auto;margin:0}body{margin:0;padding:3mm;width:'+pw+';font:14px/1.3 Arial,sans-serif;color:#000}.c{text-align:center}.big{font-size:26px;font-weight:700}.l{margin:3px 0}.o{margin:0 0 3px 18px;font-size:13px}.s{font-size:12px;margin-top:6px}hr{border:0;border-top:1px dashed #000;margin:6px 0}</style><body>'+h}
+$("b1").onclick=function(){try{var f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+f.contentDocument.open();f.contentDocument.write(html($("w").value));f.contentDocument.close();
+setTimeout(function(){f.contentWindow.focus();f.contentWindow.print();log("Print dialog opened ("+$("w").value+" mm).");setTimeout(function(){f.remove()},60000)},200)}catch(e){log("Print failed: "+e.message)}};
+var dev=null,ep=null;
+$("b2").onclick=async function(){
+ if(!navigator.usb){log("WebUSB is not available in this browser. Try Chrome or Edge.");return}
+ try{dev=await navigator.usb.requestDevice({filters:[]});log("Selected: "+(dev.productName||"unknown")+" (vendor "+dev.vendorId.toString(16)+", product "+dev.productId.toString(16)+")");
+ await dev.open();if(dev.configuration===null)await dev.selectConfiguration(1);
+ var found=null;dev.configuration.interfaces.forEach(function(it){it.alternates.forEach(function(a){a.endpoints.forEach(function(e){if(e.direction==="out"&&!found)found={i:it.interfaceNumber,e:e.endpointNumber}})})});
+ if(!found){log("No output endpoint found.");return}
+ await dev.claimInterface(found.i);ep=found.e;$("b3").disabled=false;log("Connected. Interface "+found.i+", endpoint "+found.e+". Now press Print test ticket.")}
+ catch(e){log("Could not connect: "+e.message+(/claim|access|denied/i.test(e.message)?"\nThe printer driver may be holding the printer. Use Test 1 instead.":""))}};
+$("b3").onclick=async function(){try{var enc=new TextEncoder(),b=[];
+ function t(s){enc.encode(s).forEach(function(x){b.push(x)})}
+ b.push(0x1B,0x40,0x1B,0x61,1,0x1D,0x21,0x11);t("#TEST-001\n");b.push(0x1D,0x21,0);t("COLLECTION at 18:30\n");b.push(0x1B,0x61,0);t("--------------------------------\n");
+ items.forEach(function(i){t(i[0]+" x "+i[1].replace(/[^\x20-\x7E]/g,"")+"\n");if(i[2])t("   "+i[2]+"\n")});
+ t("--------------------------------\n");b.push(0x1B,0x45,1);t("Total GBP 19.30 (pay in the shop)\n");b.push(0x1B,0x45,0);t("\n\n\n");b.push(0x1D,0x56,0x42,0x00);
+ await dev.transferOut(ep,new Uint8Array(b));log("Sent to the printer.")}catch(e){log("Send failed: "+e.message)}};
+</script></main></body></html>
