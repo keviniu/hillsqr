@@ -27,6 +27,13 @@ button.p{background:var(--accent);border-color:var(--accent);color:#fff}
 <p class="s">Chrome or Edge only. On Android this can work with no driver. On Windows it only works if the printer is not already claimed by its driver.</p>
 <div class="row"><button id="b2">Connect USB printer</button><button class="p" id="b3" disabled>Print test ticket</button></div></div>
 
+<div class="card"><h2>Test 3: confirm an order, then print</h2>
+<p class="s">Mimics the Orders page. Pressing Confirm updates the status first, then prints the ticket. Nothing is sent to the shop system.</p>
+<div id="oc" style="border:2px solid #e0a100;border-radius:10px;padding:10px;margin-top:8px">
+<div><b>#TEST-001</b> &middot; Collection at 18:30 &middot; <span id="st"><b>New</b></span></div>
+<div class="s">2 x Won Ton Soup, 1 x Beef with Mange Tout, 1 x Singapore Rice Noodles &middot; &pound;19.30</div>
+<div class="row"><button class="p" id="b4">Confirm the order</button><button id="b5" disabled>Print again</button><button id="b6">Reset</button></div></div></div>
+
 <div class="card"><h2>Result</h2><div id="log">Nothing tried yet.</div>
 <p class="s">Browser: <span id="ua"></span></p></div>
 
@@ -44,6 +51,14 @@ return '<!doctype html><meta charset="utf-8"><style>@page{size:'+w+'mm auto;marg
 $("b1").onclick=function(){try{var f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
 f.contentDocument.open();f.contentDocument.write(html($("w").value));f.contentDocument.close();
 setTimeout(function(){f.contentWindow.focus();f.contentWindow.print();log("Print dialog opened ("+$("w").value+" mm).");setTimeout(function(){f.remove()},60000)},200)}catch(e){log("Print failed: "+e.message)}};
+
+function printTicket(){var f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+f.contentDocument.open();f.contentDocument.write(html($("w").value));f.contentDocument.close();
+setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print();log("Print dialog opened.")}catch(e){log("Print failed: "+e.message)}setTimeout(function(){f.remove()},60000)},200)}
+$("b4").onclick=function(){var b=$("b4");b.disabled=true;log("Confirming the order...");
+ setTimeout(function(){$("st").innerHTML="<b style=\"color:#1e7e34\">Confirmed - preparing</b>";$("oc").style.borderColor="#1e7e34";$("b5").disabled=false;log("Order status updated to Confirmed. Printing...");printTicket()},400)};
+$("b5").onclick=function(){printTicket()};
+$("b6").onclick=function(){$("st").innerHTML="<b>New</b>";$("oc").style.borderColor="#e0a100";$("b4").disabled=false;$("b5").disabled=true;log("Reset.")};
 var dev=null,ep=null;
 $("b2").onclick=async function(){
  if(!navigator.usb){log("WebUSB is not available in this browser. Try Chrome or Edge.");return}
