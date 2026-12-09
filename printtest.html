@@ -32,6 +32,7 @@ button.p{background:var(--accent);border-color:var(--accent);color:#fff}
 <div id="oc" style="border:2px solid #e0a100;border-radius:10px;padding:10px;margin-top:8px">
 <div><b>#TEST-001</b> &middot; Collection at 18:30 &middot; <span id="st"><b>New</b></span></div>
 <div class="s">2 x Won Ton Soup, 1 x Beef with Mange Tout, 1 x Singapore Rice Noodles &middot; &pound;19.30</div>
+<div class="row"><label>Print by <select id="m"><option value="rawbt">RawBT direct (no dialog)</option><option value="dialog">Print dialog</option></select></label></div>
 <div class="row"><button class="p" id="b4">Confirm the order</button><button id="b5" disabled>Print again</button><button id="b6">Reset</button></div></div></div>
 
 <div class="card"><h2>Result</h2><div id="log">Nothing tried yet.</div>
@@ -52,7 +53,13 @@ $("b1").onclick=function(){try{var f=document.createElement("iframe");f.style.cs
 f.contentDocument.open();f.contentDocument.write(html($("w").value));f.contentDocument.close();
 setTimeout(function(){f.contentWindow.focus();f.contentWindow.print();log("Print dialog opened ("+$("w").value+" mm).");setTimeout(function(){f.remove()},60000)},200)}catch(e){log("Print failed: "+e.message)}};
 
-function printTicket(){var f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+function escpos(){var enc=new TextEncoder(),b=[];function t(x){enc.encode(x).forEach(function(c){b.push(c)})}
+ b.push(0x1B,0x40,0x1B,0x61,1,0x1D,0x21,0x11);t("#TEST-001\n");b.push(0x1D,0x21,0);t("COLLECTION at 18:30\n");b.push(0x1B,0x61,0);t("--------------------------------\n");
+ items.forEach(function(i){t(i[0]+" x "+i[1].replace(/[^\x20-\x7E]/g,"")+"\n");if(i[2])t("   "+i[2]+"\n")});
+ t("--------------------------------\n");b.push(0x1B,0x45,1);t("Total GBP 19.30 (pay in the shop)\n");b.push(0x1B,0x45,0);t("\n\n\n");b.push(0x1D,0x56,0x42,0x00);return new Uint8Array(b)}
+function sendRawBT(){var u=escpos(),bin="";u.forEach(function(c){bin+=String.fromCharCode(c)});location.href="rawbt:base64,"+btoa(bin);log("Sent to RawBT (no dialog). If nothing prints, RawBT may need opening once, or Chrome asked to open it.")}
+function printTicket(){if($("m")&&$("m").value==="rawbt"){try{sendRawBT()}catch(e){log("RawBT send failed: "+e.message)}return}
+var f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
 f.contentDocument.open();f.contentDocument.write(html($("w").value));f.contentDocument.close();
 setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print();log("Print dialog opened.")}catch(e){log("Print failed: "+e.message)}setTimeout(function(){f.remove()},60000)},200)}
 $("b4").onclick=function(){var b=$("b4");b.disabled=true;log("Confirming the order...");
