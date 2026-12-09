@@ -21,7 +21,14 @@ button.p{background:var(--accent);border-color:var(--accent);color:#fff}
 <div class="card"><h2>Test 1: print from the browser</h2>
 <p class="s">Works with any printer installed on this computer. In the print dialog choose the receipt printer, set margins to None and scale to 100%.</p>
 <div class="row"><label>Paper <select id="w"><option value="80">80 mm</option><option value="58">58 mm</option></select></label>
-<button class="p" id="b1">Print sample ticket</button></div></div>
+<button class="p" id="b1">Print sample ticket</button>
+<button id="b1k">Print without dialog (Windows)</button></div>
+<details class="s" style="margin-top:8px"><summary>How the no-dialog button works on Windows</summary>
+<p>A web page is not allowed to skip the print dialog by itself. Chrome can do it if it is started in kiosk-printing mode, which prints straight to the Windows default printer:</p>
+<ol><li>Set the HPRT TP805 as the Windows default printer (Settings, Printers &amp; scanners).</li>
+<li>Close all Chrome windows. Make a Chrome shortcut and add <code>--kiosk-printing</code> at the end of its Target, after a space, e.g. <code>"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing</code>.</li>
+<li>Open this page from that shortcut and press the button. The ticket prints with no dialog.</li></ol>
+<p>Without the shortcut the button still works, but the normal print dialog appears. Edge also accepts <code>--kiosk-printing</code>.</p></details></div>
 
 <div class="card"><h2>Test 2: print straight to a USB printer (WebUSB)</h2>
 <p class="s">Chrome or Edge only. On Android this can work with no driver. On Windows it only works if the printer is not already claimed by its driver.</p>
@@ -66,6 +73,7 @@ $("b4").onclick=function(){var b=$("b4");b.disabled=true;log("Confirming the ord
  setTimeout(function(){$("st").innerHTML="<b style=\"color:#1e7e34\">Confirmed - preparing</b>";$("oc").style.borderColor="#1e7e34";$("b5").disabled=false;log("Order status updated to Confirmed. Printing...");printTicket()},400)};
 $("b5").onclick=function(){printTicket()};
 $("b6").onclick=function(){$("st").innerHTML="<b>New</b>";$("oc").style.borderColor="#e0a100";$("b4").disabled=false;$("b5").disabled=true;log("Reset.")};
+$("b1k").onclick=function(){$("b1").onclick();log("Sent without dialog if Chrome was started with --kiosk-printing.")};
 var dev=null,ep=null;
 $("b2").onclick=async function(){
  if(!navigator.usb){log("WebUSB is not available in this browser. Try Chrome or Edge.");return}
