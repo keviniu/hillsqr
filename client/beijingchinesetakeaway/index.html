@@ -10,8 +10,8 @@
 <style>
 /* Layout: one calm column, a big paper-cut 北京 mark beside the name, then hours, menu, three steps. */
 :root{
-  --paper:#fff3dc; --ink:#3b2116; --muted:#7a5642; --red:#d8412a; --red-ink:#ffffff;
-  --gold:#b2560c; --card:#fffaf0; --line:#f0d6ab; --glow:#ffe2a8; --order:#c2371f;
+  --paper:#ffeccb; --ink:#3b2116; --muted:#7a5642; --red:#e03a24; --red-ink:#ffffff;
+  --gold:#b2560c; --card:#fffbf1; --line:#f2cf94; --glow:#ffd98a; --order:#b8281c;
   --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --han:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
@@ -27,11 +27,11 @@ body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);margin:
 .wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .sample{background:var(--ink);color:var(--paper);font-size:.8rem;text-align:center;padding:6px 16px}
 body{background-image:radial-gradient(ellipse 80% 420px at 50% 0,var(--glow),transparent)}
-header.hero{padding-block:40px 36px;background:#a3141e;box-shadow:0 0 0 100vmax #a3141e;clip-path:inset(0 -100vmax);margin-bottom:8px}
-.hero .mark{background:#f6b93b;color:#5a1010}
+header.hero{padding-block:40px 36px;background:#b3182a;box-shadow:0 0 0 100vmax #b3182a;clip-path:inset(0 -100vmax);margin-bottom:8px}
+.hero .mark{background:#ffc83d;color:#5a1010}
 .hero h1{color:#fff}
 .hero .tag{color:#ffe3b8}
-.hero .btn.p{background:#f6b93b;color:#4a0d0d;border-color:#f6b93b}
+.hero .btn.p{background:#ffc83d;color:#4a0d0d;border-color:#ffc83d}
 .hero .btn.s{background:transparent;color:#fff;border-color:#ffd98a}
 .brand{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .mark{font-family:var(--han);font-weight:700;font-size:clamp(3.2rem,12vw,5.5rem);line-height:1;color:var(--red-ink);background:var(--red);border-radius:6px;padding:.12em .16em;letter-spacing:.04em;transform:rotate(-2deg)}
@@ -71,7 +71,7 @@ h2{font:700 1.6rem var(--display);margin:0 0 6px}
 .filters select.search{flex:0 1 200px;max-width:100%}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:8px 32px;align-items:center}
 .hero .brand,.hero .cta{grid-column:1}
-.shopimg{grid-column:2;grid-row:1/span 2;display:block;width:100%;height:auto;border-radius:12px;border:4px solid #f6b93b;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.shopimg{grid-column:2;grid-row:1/span 2;display:block;width:100%;height:auto;border-radius:12px;border:4px solid #ffc83d;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .brand,.hero .cta,.shopimg{grid-column:1;grid-row:auto}.shopimg{margin-top:20px;max-width:440px;transform:none}}
 .none{color:var(--muted);margin:0}
 .hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -93,7 +93,7 @@ h2{font:700 1.6rem var(--display);margin:0 0 6px}
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--red-ink);font:700 .95rem var(--display);margin-bottom:8px}
 .steps b{display:block;font:700 1.05rem var(--display)}
 .steps span{color:var(--muted);font-size:.95rem}
-.order{margin-top:40px;background:linear-gradient(135deg,var(--order),#e8782a);color:#fff;border-radius:12px;padding:26px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.order{margin-top:40px;background:linear-gradient(135deg,var(--order),#f28a1e);color:#fff;border-radius:12px;padding:26px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .order h2{margin:0;color:inherit}
 .order p{margin:4px 0 0;opacity:.85}
 .order .btn.p{background:#fff;color:#a8281a;border-color:#fff}
@@ -143,7 +143,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
 <rect x="314" y="204" width="88" height="226" fill="#cfe4e8" stroke="#4a0f18" stroke-width="4"/>
 <path d="M314 330l88-60v-66h-88z" fill="#fff" opacity=".28"/>
 <rect x="314" y="446" width="88" height="34" rx="3" fill="#6a1823" stroke="#4a0f18" stroke-width="3"/>
-<circle cx="412" cy="340" r="6" fill="#f6b93b" stroke="#8a6a3d" stroke-width="2"/>
+<circle cx="412" cy="340" r="6" fill="#ffc83d" stroke="#8a6a3d" stroke-width="2"/>
 <rect x="290" y="494" width="136" height="14" fill="#8a6a45" stroke="#5a3a2a" stroke-width="3"/>
 <!-- right window -->
 <rect x="446" y="166" width="420" height="292" fill="#cfe4e8" stroke="#5a3a2a" stroke-width="4"/>
