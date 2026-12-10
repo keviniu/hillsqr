@@ -76,7 +76,7 @@ h2{font:700 1.6rem var(--display);margin:0 0 6px}
 .none{color:var(--muted);margin:0}
 .hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .dish{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
-.dish svg{display:block;width:100%;height:auto;background:#f3e4d0}
+.dish img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#f3e4d0}
 .dish div{padding:14px 18px 18px}
 .dish h3{font:700 1.1rem var(--display);margin:0 0 4px}
 .dish p{margin:0;color:var(--muted);font-size:.95rem}
@@ -181,16 +181,16 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
     <p class="lead">The three dishes our customers order most.</p>
     <div class="hot">
       <article class="dish">
-        <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of sweet and sour chicken balls on a plate"><ellipse cx="120" cy="98" rx="100" ry="46" fill="#fff8ee" stroke="#d9c3a5" stroke-width="3"/><ellipse cx="120" cy="98" rx="78" ry="32" fill="#e8453c" opacity=".9"/><g fill="#e5a23a" stroke="#b87a1c" stroke-width="2"><circle cx="88" cy="90" r="17"/><circle cx="122" cy="80" r="18"/><circle cx="154" cy="94" r="17"/><circle cx="110" cy="108" r="16"/><circle cx="140" cy="114" r="14"/></g><g fill="#f6d36b"><circle cx="82" cy="84" r="4"/><circle cx="116" cy="74" r="4"/><circle cx="148" cy="88" r="4"/></g><g fill="#4f9a45"><circle cx="70" cy="104" r="4"/><circle cx="172" cy="106" r="4"/><circle cx="124" cy="124" r="4"/></g></svg>
-        <div><span class="badge">Hot</span><h3>Sweet and Sour Chicken Balls</h3><p>Crispy golden chicken in a glossy red sauce.</p></div>
+        <img src="img/sweet-sour.jpg" alt="Sweet and sour chicken with peppers and pineapple" width="640" height="480" loading="lazy">
+        <div><span class="badge">Hot</span><h3>Sweet and Sour Chicken</h3><p>Crispy chicken, peppers and pineapple in a glossy sauce.</p></div>
       </article>
       <article class="dish">
-        <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of a bowl of special fried rice"><path d="M40 82h160a80 62 0 0 1-160 0z" fill="#c8302b"/><path d="M40 82h160" stroke="#8f1f1b" stroke-width="4"/><path d="M52 84c4-34 34-52 68-52s64 18 68 52z" fill="#f3dc9a"/><g fill="#fff6d8"><ellipse cx="88" cy="62" rx="6" ry="2.5" transform="rotate(-25 88 62)"/><ellipse cx="122" cy="50" rx="6" ry="2.5" transform="rotate(20 122 50)"/><ellipse cx="150" cy="68" rx="6" ry="2.5" transform="rotate(-15 150 68)"/><ellipse cx="104" cy="74" rx="6" ry="2.5"/></g><g fill="#4f9a45"><circle cx="100" cy="58" r="4"/><circle cx="136" cy="60" r="4"/><circle cx="118" cy="72" r="4"/></g><g fill="#f08a7a"><path d="M78 72q8-10 16-2q-4 8-16 2z"/><path d="M140 46q8-8 14 0q-4 8-14 0z"/><path d="M156 76q8-8 14 0q-4 8-14 0z"/></g><g fill="#f2b632"><rect x="110" y="40" width="8" height="6" rx="2"/><rect x="70" y="62" width="8" height="6" rx="2"/></g></svg>
-        <div><span class="badge">Hot</span><h3>Special Fried Rice</h3><p>Egg, prawns, peas and char siu pork wok-fried together.</p></div>
+        <img src="img/fried-rice.jpg" alt="Special fried rice with egg and spring onion" width="640" height="480" loading="lazy">
+        <div><span class="badge">Hot</span><h3>Special Fried Rice</h3><p>Wok-fried rice with egg and spring onion.</p></div>
       </article>
       <article class="dish">
-        <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of a bowl of won ton soup"><ellipse cx="120" cy="70" rx="88" ry="24" fill="#f0f0e8" stroke="#c9c9bd" stroke-width="3"/><ellipse cx="120" cy="70" rx="78" ry="19" fill="#e6b45e"/><path d="M32 70a88 70 0 0 0 176 0" fill="#fffdf6" stroke="#c9c9bd" stroke-width="3"/><path d="M32 70a88 24 0 0 0 176 0a88 24 0 0 0-176 0z" fill="none"/><ellipse cx="120" cy="70" rx="78" ry="19" fill="#e6b45e"/><g fill="#f7ecd0" stroke="#c8a766" stroke-width="2"><path d="M62 68q14-18 30-4q-6 14-30 4z"/><path d="M104 62q14-18 30-4q-6 14-30 4z"/><path d="M146 70q14-18 30-4q-6 14-30 4z"/></g><g fill="#4f9a45"><circle cx="96" cy="76" r="3"/><circle cx="132" cy="76" r="3"/><circle cx="84" cy="58" r="3"/><circle cx="160" cy="58" r="3"/></g><g fill="none" stroke="#c9b48a" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M100 30q-8 8 0 16"/><path d="M122 24q-8 8 0 16"/><path d="M144 30q-8 8 0 16"/></g></svg>
-        <div><span class="badge">Hot</span><h3>Won Ton Soup</h3><p>Pork won tons in a clear, savoury broth.</p></div>
+        <img src="img/chow-mein.jpg" alt="Beef chow mein tossed in a wok" width="640" height="480" loading="lazy">
+        <div><span class="badge">Hot</span><h3>Beef Chow Mein</h3><p>Noodles tossed in the wok with beef and fresh vegetables.</p></div>
       </article>
     </div>
   </section>
