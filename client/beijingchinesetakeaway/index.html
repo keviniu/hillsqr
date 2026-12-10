@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beijing Chinese Takeaway</title>
+<meta name="description" content="Beijing Chinese Takeaway, 239 High Street. Open Tuesday to Sunday, 5 pm to 10 pm. Order on WhatsApp.">
+<meta name="robots" content="noindex, nofollow"><!-- sample design with placeholders: do not index -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one calm column, a big paper-cut 北京 mark beside the name, then hours, menu, three steps. */
+:root{
+  --paper:#fff3dc; --ink:#3b2116; --muted:#7a5642; --red:#d8412a; --red-ink:#ffffff;
+  --gold:#b2560c; --card:#fffaf0; --line:#f0d6ab; --glow:#ffe2a8; --order:#c2371f;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#2b1a12; --ink:#fdeedb; --muted:#d3b499; --red:#f0694d; --red-ink:#2b1109;
+  --gold:#f5b449; --card:#3a2418; --line:#5c3c28; --glow:#4a2c1a; --order:#7d2a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#2b1a12; --ink:#fdeedb; --muted:#d3b499; --red:#f0694d; --red-ink:#2b1109;
+  --gold:#f5b449; --card:#3a2418; --line:#5c3c28; --glow:#4a2c1a; --order:#7d2a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.sample{background:var(--ink);color:var(--paper);font-size:.8rem;text-align:center;padding:6px 16px}
+body{background-image:radial-gradient(ellipse 80% 420px at 50% 0,var(--glow),transparent)}
+header.hero{padding-block:40px 36px;background:#a3141e;box-shadow:0 0 0 100vmax #a3141e;clip-path:inset(0 -100vmax);margin-bottom:8px}
+.hero .mark{background:#f6b93b;color:#5a1010}
+.hero h1{color:#fff}
+.hero .tag{color:#ffe3b8}
+.hero .btn.p{background:#f6b93b;color:#4a0d0d;border-color:#f6b93b}
+.hero .btn.s{background:transparent;color:#fff;border-color:#ffd98a}
+.brand{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.mark{font-family:var(--han);font-weight:700;font-size:clamp(3.2rem,12vw,5.5rem);line-height:1;color:var(--red-ink);background:var(--red);border-radius:6px;padding:.12em .16em;letter-spacing:.04em;transform:rotate(-2deg)}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1.05 var(--display);margin:0;text-wrap:balance}
+.tag{color:var(--muted);font-size:1.1rem;margin:10px 0 0;max-width:34ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{font:600 1rem var(--body);padding:13px 20px;border-radius:8px;text-decoration:none;border:2px solid var(--red);display:inline-block}
+.btn.p{background:var(--red);color:var(--red-ink)}
+.btn.s{color:var(--ink);border-color:var(--line);background:var(--card)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-block:1px solid var(--line);margin-block:8px 0}
+.fact{padding:18px 16px 18px 0}
+.fact+.fact{padding-left:16px;border-left:1px solid var(--line)}
+.fact b{display:block;font:500 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fact span{font:700 1.25rem var(--display)}
+.fact small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+@media (max-width:520px){.fact+.fact{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+section{padding-block:40px 8px}
+h2{font:700 1.6rem var(--display);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.search{display:block;width:100%;max-width:420px;font:1rem var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 20px}
+.search:focus{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+.cat li{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pr{font:600 .95rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.block table{width:100%;border-collapse:collapse;min-width:0}
+.block th{font:500 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+.block td{padding:11px 16px;border-top:1px dashed var(--line);vertical-align:baseline}
+.block tbody tr:first-child td{border-top:0}
+.block td:first-child{color:var(--gold);font:700 .9rem var(--display);white-space:nowrap}
+.block th:last-child,.block td:last-child{text-align:right}
+.block small{display:block;color:var(--muted)}
+@media (max-width:520px){.block th,.block td{padding-inline:10px}}
+.menu.src{display:none}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.filters .search{flex:1 1 220px;margin:0;min-width:0}
+.filters select.search{flex:0 1 200px;max-width:100%}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:8px 32px;align-items:center}
+.hero .brand,.hero .cta{grid-column:1}
+.shopimg{grid-column:2;grid-row:1/span 2;display:block;width:100%;height:auto;border-radius:12px;border:4px solid #f6b93b;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .brand,.hero .cta,.shopimg{grid-column:1;grid-row:auto}.shopimg{margin-top:20px;max-width:440px;transform:none}}
+.none{color:var(--muted);margin:0}
+.hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.dish svg{display:block;width:100%;height:auto;background:#f3e4d0}
+.dish div{padding:14px 18px 18px}
+.dish h3{font:700 1.1rem var(--display);margin:0 0 4px}
+.dish p{margin:0;color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;font:600 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:var(--red-ink);border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.cat h3{font:700 1rem var(--display);margin:0 0 8px;color:var(--gold);letter-spacing:.02em}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li{padding:7px 0;border-top:1px dashed var(--line)}
+.cat li:first-child{border-top:0}
+.cat li small{display:block;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--red-ink);font:700 .95rem var(--display);margin-bottom:8px}
+.steps b{display:block;font:700 1.05rem var(--display)}
+.steps span{color:var(--muted);font-size:.95rem}
+.order{margin-top:40px;background:linear-gradient(135deg,var(--order),#e8782a);color:#fff;border-radius:12px;padding:26px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.order h2{margin:0;color:inherit}
+.order p{margin:4px 0 0;opacity:.85}
+.order .btn.p{background:#fff;color:#a8281a;border-color:#fff}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
+.phones{font-variant-numeric:tabular-nums}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="sample">Sample design for review. Dishes and wording are placeholders; the real menu and prices come from the ordering system.</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <div>
+        <h1>Beijing Chinese Takeaway</h1>
+        <p class="tag">Freshly cooked, ready when we say it will be. Collection or delivery.</p>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="#order">Order on WhatsApp</a>
+      <a class="btn s" href="#hot">See the favourites</a>
+    </div>
+    <svg class="shopimg" viewBox="0 0 936 560" role="img" aria-label="Drawing of the Beijing Chinese Takeaway shopfront at 239 High Street" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="scal" width="28" height="22" patternUnits="userSpaceOnUse"><circle cx="14" cy="0" r="14" fill="#f7efdc" stroke="#b99f6b" stroke-width="2"/></pattern>
+</defs>
+<rect width="936" height="560" fill="#f1e6d2"/>
+<rect x="40" y="22" width="856" height="104" rx="6" fill="#efe0b8" stroke="#8a6a3d" stroke-width="5"/>
+<g font-family="Georgia,'Times New Roman',serif" fill="#c0392b">
+<text x="468" y="82" font-size="58" text-anchor="middle" letter-spacing="3" font-weight="700">BEIJING</text>
+<text x="468" y="110" font-size="17" text-anchor="middle" letter-spacing="1" font-weight="700">CHINESE FOOD TO TAKEAWAY</text>
+<text x="70" y="104" font-size="22" font-weight="700">239 High Street</text>
+<text x="866" y="104" font-size="22" text-anchor="end" font-weight="700">Tel: 01344 780 777</text></g>
+<rect x="58" y="140" width="820" height="410" fill="#fbf7ee" stroke="#8a6a3d" stroke-width="4"/>
+<!-- left window -->
+<rect x="80" y="166" width="196" height="292" fill="#cfe4e8" stroke="#5a3a2a" stroke-width="4"/>
+<path d="M80 300l196-110v-24H80z" fill="#fff" opacity=".28"/>
+<rect x="80" y="166" width="196" height="40" fill="url(#scal)"/>
+<rect x="80" y="166" width="196" height="12" fill="#f7efdc" stroke="#b99f6b" stroke-width="2"/>
+<g><path d="M150 458v-60h70v60z" fill="#c8693c" stroke="#5a3a2a" stroke-width="3"/>
+<path d="M185 398c-30-30-40-60-20-90 20 20 28 50 20 90zM185 398c10-40 34-64 56-70-6 32-22 58-56 70zM185 398c-40-14-60-34-62-60 28 6 52 26 62 60z" fill="#4e8a4a" stroke="#2f5a2c" stroke-width="3"/></g>
+<!-- door -->
+<rect x="296" y="184" width="124" height="312" fill="#7a1f2b" stroke="#4a0f18" stroke-width="5"/>
+<rect x="314" y="204" width="88" height="226" fill="#cfe4e8" stroke="#4a0f18" stroke-width="4"/>
+<path d="M314 330l88-60v-66h-88z" fill="#fff" opacity=".28"/>
+<rect x="314" y="446" width="88" height="34" rx="3" fill="#6a1823" stroke="#4a0f18" stroke-width="3"/>
+<circle cx="412" cy="340" r="6" fill="#f6b93b" stroke="#8a6a3d" stroke-width="2"/>
+<rect x="290" y="494" width="136" height="14" fill="#8a6a45" stroke="#5a3a2a" stroke-width="3"/>
+<!-- right window -->
+<rect x="446" y="166" width="420" height="292" fill="#cfe4e8" stroke="#5a3a2a" stroke-width="4"/>
+<path d="M446 330l260-164H446z" fill="#fff" opacity=".28"/>
+<rect x="446" y="166" width="420" height="40" fill="url(#scal)"/>
+<rect x="446" y="166" width="420" height="12" fill="#f7efdc" stroke="#b99f6b" stroke-width="2"/>
+<g stroke="#5a3a2a" stroke-width="3">
+<rect x="506" y="298" width="148" height="106" fill="#f7f0d8"/>
+<rect x="668" y="298" width="152" height="106" fill="#f7f0d8"/>
+<rect x="780" y="298" width="40" height="106" fill="#f3b86a"/></g>
+<g fill="none" stroke="#8a6a3d" stroke-width="2.5">
+<circle cx="533" cy="318" r="10" stroke="#c0392b"/><path d="M552 312h72M552 324h56M520 346h28M580 346h28M520 366h28M580 366h28M520 386h28M580 386h28"/>
+<path d="M680 312h92M680 324h92M680 336h92M680 348h92M680 360h92M680 372h92M680 384h92M788 312h24M788 330h24M788 348h24M788 366h24"/></g>
+<path d="M448 456c14-26 34-28 44-10 10-22 36-24 48-4 12-18 36-18 46 2 12-22 40-22 50 0 12-20 40-20 50 2 10-18 36-18 46 2 14-20 40-18 50 4 8-12 22-14 38-4v12z" fill="#4e8a4a" stroke="#2f5a2c" stroke-width="3"/>
+<g fill="#d8412a" stroke="#8f1f1b" stroke-width="2"><circle cx="500" cy="444" r="7"/><circle cx="580" cy="440" r="7"/><circle cx="660" cy="446" r="7"/><circle cx="740" cy="442" r="7"/><circle cx="820" cy="446" r="7"/></g>
+<!-- sills + marble -->
+<rect x="70" y="458" width="214" height="14" fill="#fff" stroke="#5a3a2a" stroke-width="3"/>
+<rect x="436" y="458" width="442" height="14" fill="#fff" stroke="#5a3a2a" stroke-width="3"/>
+<g fill="#33503f" stroke="#1f2a33" stroke-width="4"><rect x="72" y="472" width="206" height="68"/><rect x="436" y="472" width="442" height="68"/></g>
+<g fill="none" stroke="#a8c0b0" stroke-width="3" opacity=".6"><path d="M90 520c30-30 60 10 90-20s50-6 80-18M110 488c20 10 30 28 50 22M460 520c60-30 90 10 150-16s100 6 150-14M520 486c30 16 50 30 80 20M700 530c40-20 80 0 160-24"/></g>
+<g fill="#1f2a33"><rect x="120" y="478" width="40" height="10" rx="2"/><rect x="570" y="478" width="40" height="10" rx="2"/><rect x="740" y="478" width="40" height="10" rx="2"/></g>
+<rect x="0" y="540" width="936" height="20" fill="#1f2a33"/>
+</svg>
+  </header>
+
+  <div class="facts" role="list">
+    <div class="fact" role="listitem"><b>Find us</b><span>239 High Street</span><small>Beijing, Chinese food to takeaway</small></div>
+    <div class="fact" role="listitem"><b>Open</b><span>5 pm to 10 pm</span><small>Tuesday to Sunday</small></div>
+    <div class="fact" role="listitem"><b>Closed</b><span>Mondays</span><small>Back on Tuesday at 5 pm</small></div>
+    <div class="fact" role="listitem"><b>Call us</b><span class="phones">01344 780 777</span><small class="phones">or 01344 780 245</small></div>
+  </div>
+
+  <section id="hot">
+    <h2>Hot favourites</h2>
+    <p class="lead">The three dishes our customers order most.</p>
+    <div class="hot">
+      <article class="dish">
+        <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of sweet and sour chicken balls on a plate"><ellipse cx="120" cy="98" rx="100" ry="46" fill="#fff8ee" stroke="#d9c3a5" stroke-width="3"/><ellipse cx="120" cy="98" rx="78" ry="32" fill="#e8453c" opacity=".9"/><g fill="#e5a23a" stroke="#b87a1c" stroke-width="2"><circle cx="88" cy="90" r="17"/><circle cx="122" cy="80" r="18"/><circle cx="154" cy="94" r="17"/><circle cx="110" cy="108" r="16"/><circle cx="140" cy="114" r="14"/></g><g fill="#f6d36b"><circle cx="82" cy="84" r="4"/><circle cx="116" cy="74" r="4"/><circle cx="148" cy="88" r="4"/></g><g fill="#4f9a45"><circle cx="70" cy="104" r="4"/><circle cx="172" cy="106" r="4"/><circle cx="124" cy="124" r="4"/></g></svg>
+        <div><span class="badge">Hot</span><h3>Sweet and Sour Chicken Balls</h3><p>Crispy golden chicken in a glossy red sauce.</p></div>
+      </article>
+      <article class="dish">
+        <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of a bowl of special fried rice"><path d="M40 82h160a80 62 0 0 1-160 0z" fill="#c8302b"/><path d="M40 82h160" stroke="#8f1f1b" stroke-width="4"/><path d="M52 84c4-34 34-52 68-52s64 18 68 52z" fill="#f3dc9a"/><g fill="#fff6d8"><ellipse cx="88" cy="62" rx="6" ry="2.5" transform="rotate(-25 88 62)"/><ellipse cx="122" cy="50" rx="6" ry="2.5" transform="rotate(20 122 50)"/><ellipse cx="150" cy="68" rx="6" ry="2.5" transform="rotate(-15 150 68)"/><ellipse cx="104" cy="74" rx="6" ry="2.5"/></g><g fill="#4f9a45"><circle cx="100" cy="58" r="4"/><circle cx="136" cy="60" r="4"/><circle cx="118" cy="72" r="4"/></g><g fill="#f08a7a"><path d="M78 72q8-10 16-2q-4 8-16 2z"/><path d="M140 46q8-8 14 0q-4 8-14 0z"/><path d="M156 76q8-8 14 0q-4 8-14 0z"/></g><g fill="#f2b632"><rect x="110" y="40" width="8" height="6" rx="2"/><rect x="70" y="62" width="8" height="6" rx="2"/></g></svg>
+        <div><span class="badge">Hot</span><h3>Special Fried Rice</h3><p>Egg, prawns, peas and char siu pork wok-fried together.</p></div>
+      </article>
+      <article class="dish">
+        <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of a bowl of won ton soup"><ellipse cx="120" cy="70" rx="88" ry="24" fill="#f0f0e8" stroke="#c9c9bd" stroke-width="3"/><ellipse cx="120" cy="70" rx="78" ry="19" fill="#e6b45e"/><path d="M32 70a88 70 0 0 0 176 0" fill="#fffdf6" stroke="#c9c9bd" stroke-width="3"/><path d="M32 70a88 24 0 0 0 176 0a88 24 0 0 0-176 0z" fill="none"/><ellipse cx="120" cy="70" rx="78" ry="19" fill="#e6b45e"/><g fill="#f7ecd0" stroke="#c8a766" stroke-width="2"><path d="M62 68q14-18 30-4q-6 14-30 4z"/><path d="M104 62q14-18 30-4q-6 14-30 4z"/><path d="M146 70q14-18 30-4q-6 14-30 4z"/></g><g fill="#4f9a45"><circle cx="96" cy="76" r="3"/><circle cx="132" cy="76" r="3"/><circle cx="84" cy="58" r="3"/><circle cx="160" cy="58" r="3"/></g><g fill="none" stroke="#c9b48a" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M100 30q-8 8 0 16"/><path d="M122 24q-8 8 0 16"/><path d="M144 30q-8 8 0 16"/></g></svg>
+        <div><span class="badge">Hot</span><h3>Won Ton Soup</h3><p>Pork won tons in a clear, savoury broth.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>A taste of the menu</h2>
+    <p class="lead">Showing beef dishes to start. Search for anything else. Prices here are samples; the real prices are on the WhatsApp menu.</p>
+    <div class="filters">
+    <input id="q" class="search" type="search" value="beef" placeholder="Search dishes, e.g. chicken, rice, soup" aria-label="Search dishes" autocomplete="off">
+    <select id="cat" class="search" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+    <div class="block"><table><thead><tr><th>Category</th><th>Dish</th><th>Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="menu src" hidden>
+      <div class="cat"><h3>Soups</h3><ul>
+        <li><span>Won Ton Soup</span><b class="pr">£3.80</b></li>
+        <li><span>Chicken and Sweetcorn Soup</span><b class="pr">£3.80</b></li>
+        <li><span>Hot and Sour Soup</span><b class="pr">£3.90</b></li>
+      </ul></div>
+      <div class="cat"><h3>Main dishes</h3><ul>
+        <li><span>Beef with Mange Tout and Bamboo Shoots</span><b class="pr">£7.50</b></li>
+        <li><span>Beef in Black Bean Sauce</span><b class="pr">£7.50</b></li>
+        <li><span>Beef Curry</span><b class="pr">£7.20</b></li>
+        <li><span>Crispy Shredded Chilli Beef</span><b class="pr">£7.80</b></li>
+        <li><span>Sweet and Sour Chicken Balls<small>Choose extra sauce</small></span><b class="pr">£6.80</b></li>
+        <li><span>Chicken in Black Bean Sauce</span><b class="pr">£6.90</b></li>
+        <li><span>King Prawns with Cashew Nuts</span><b class="pr">£8.90</b></li>
+      </ul></div>
+      <div class="cat"><h3>Rice and noodles</h3><ul>
+        <li><span>Special Fried Rice</span><b class="pr">£6.50</b></li>
+        <li><span>Egg Fried Rice</span><b class="pr">£3.80</b></li>
+        <li><span>Fried Rice Noodles, Singapore Style<small>Ask for no prawns</small></span><b class="pr">£6.80</b></li>
+        <li><span>Beef Chow Mein</span><b class="pr">£6.90</b></li>
+      </ul></div>
+    </div>
+    <p class="none" id="none" hidden>No dish found. Try another word, or message us on WhatsApp.</p>
+  </section>
+
+  <section>
+    <h2>Order in three steps</h2>
+    <p class="lead">No app to install and no account to make.</p>
+    <ol class="steps">
+      <li><b>Say Hi on WhatsApp</b><span>Message our number and the menu opens straight away.</span></li>
+      <li><b>Choose your dishes</b><span>Pick what you like, add notes, and choose a collection time.</span></li>
+      <li><b>Collect or get it delivered</b><span>We confirm your order and have it ready on time.</span></li>
+    </ol>
+  </section>
+
+  <div class="order" id="order">
+    <div>
+      <h2>Ready to order?</h2>
+      <p>Send us “Hi” on WhatsApp, or call <span class="phones">01344 780 777</span>.</p>
+    </div>
+    <a class="btn p" href="#order">Order on WhatsApp</a>
+  </div>
+
+  <script>
+  (function(){
+    var q=document.getElementById('q'),none=document.getElementById('none');
+    var cats=[].slice.call(document.querySelectorAll('.cat'));
+    function run(){
+      var t=q.value.trim().toLowerCase(),shown=0;
+      cats.forEach(function(c){
+        var any=false;
+        [].forEach.call(c.querySelectorAll('li'),function(li){
+          var ok=!t||li.textContent.toLowerCase().indexOf(t)>-1;
+          li.hidden=!ok;if(ok)any=true;
+        });
+        c.hidden=!any;if(any)shown++;
+      });
+      none.hidden=shown>0;
+    }
+    q.addEventListener('input',run);
+    run();
+  })();
+  </script>
+
+  <script>
+  (function(){
+    var q=document.getElementById('q'),rows=document.getElementById('rows'),none=document.getElementById('none');
+    var data=[];
+    [].forEach.call(document.querySelectorAll('.cat'),function(c){
+      var cat=c.querySelector('h3').textContent;
+      [].forEach.call(c.querySelectorAll('li'),function(li){
+        var sp=li.querySelector('span'),sm=sp.querySelector('small');
+        var note=sm?sm.textContent:'';
+        var name=sp.firstChild.textContent;
+        data.push({cat:cat,name:name,note:note,price:li.querySelector('.pr').textContent});
+      });
+    });
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+    function draw(){
+      var t=q.value.trim().toLowerCase();
+      var c=sel.value;
+      var m=data.filter(function(d){return (!c||d.cat===c)&&(!t||(d.name+' '+d.note).toLowerCase().indexOf(t)>-1)});
+      rows.innerHTML=m.map(function(d){return '<tr><td>'+esc(d.cat)+'</td><td>'+esc(d.name)+(d.note?'<small>'+esc(d.note)+'</small>':'')+'</td><td class="pr">'+esc(d.price)+'</td></tr>'}).join('');
+      none.hidden=m.length>0;
+    }
+    var sel=document.getElementById('cat');
+    data.map(function(d){return d.cat}).filter(function(v,i,a){return a.indexOf(v)===i}).forEach(function(n){var o=document.createElement('option');o.value=o.textContent=n;sel.appendChild(o)});
+    q.addEventListener('input',draw);
+    sel.addEventListener('change',draw);
+    draw();
+  })();
+  </script>
+
+  <footer>Beijing Chinese Takeaway. Open Tuesday to Sunday, 5 pm to 10 pm. Closed Mondays.</footer>
+</div>
+
+</body>
+</html>
