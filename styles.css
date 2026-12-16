@@ -326,3 +326,12 @@ table.results tr:last-child td { border-bottom: none; }
 .check-strip .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .hl-link-2 { display: block; margin-top: 6px; font-size: .92rem; }
 @media (max-width: 640px) { .check-strip-in { flex-direction: column; align-items: stretch; text-align: left; } .check-strip .btn { text-align: center; } }
+
+/* Home: Easy Order strip */
+.shop-strip { background: linear-gradient(90deg, #7a4b00, #8a5600 55%, #6b4a12); color: #fff; }
+.shop-strip p { margin: 0; font-size: 1.05rem; color: #fff; }
+.shop-strip p span { opacity: .95; }
+.shop-strip .btn { background: #fff; color: #5c3a00; border-color: #fff; white-space: nowrap; }
+.shop-strip .btn:hover { background: #fff4de; }
+.shop-strip .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 640px) { .shop-strip .check-strip-in { flex-direction: column; align-items: stretch; } .shop-strip .btn { text-align: center; } }
