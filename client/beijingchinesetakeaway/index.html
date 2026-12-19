@@ -6,7 +6,7 @@
 <title>Beijing Chinese Takeaway</title>
 <meta name="description" content="Beijing Chinese Takeaway, 239 High Street. Open Tuesday to Sunday, 5 pm to 10 pm. Order on WhatsApp.">
 <meta name="robots" content="noindex, nofollow"><!-- sample design with placeholders: do not index -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: one calm column, a big paper-cut 北京 mark beside the name, then hours, menu, three steps. */
 :root{
@@ -27,12 +27,30 @@ body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);margin:
 .wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .sample{background:var(--ink);color:var(--paper);font-size:.8rem;text-align:center;padding:6px 16px}
 body{background-image:radial-gradient(ellipse 80% 420px at 50% 0,var(--glow),transparent)}
-header.hero{padding-block:24px 28px;background:#b3182a;box-shadow:0 0 0 100vmax #b3182a;clip-path:inset(0 -100vmax);margin-bottom:8px}
-.hero .mark{background:#ffc83d;color:#5a1010}
-.hero h1{color:#fff}
-.hero .tag{color:#ffe3b8}
-.hero .btn.p{background:#ffc83d;color:#4a0d0d;border-color:#ffc83d}
-.hero .btn.s{background:transparent;color:#fff;border-color:#ffd98a}
+header.hero{position:relative;text-align:center;padding:36px 24px 40px;margin:0 0 8px;background:radial-gradient(ellipse 70% 90% at 50% 40%,#c4202f,#8e0f1c 75%);box-shadow:0 0 0 100vmax #8e0f1c;clip-path:inset(0 -100vmax);color:#fff}
+
+.frame{--cw:150px;--g:#d9a45a;position:absolute;inset:12px;pointer-events:none}
+.corner{position:absolute;top:0;width:var(--cw);height:auto}
+.corner.tl{left:0}.corner.tr{right:0;transform:scaleX(-1)}
+.ln{position:absolute;background:var(--g)}
+.ln.h1,.ln.h2{left:calc(var(--cw) - 2px);right:calc(var(--cw) - 2px)}
+.ln.h1{top:calc(var(--cw) / 406 * 31);height:calc(var(--cw) / 406 * 7)}.ln.h2{top:calc(var(--cw) / 406 * 60);height:calc(var(--cw) / 406 * 4)}
+.ln.b1,.ln.b2{left:0;right:0}
+.ln.b1{bottom:calc(var(--cw) / 406 * 31);height:calc(var(--cw) / 406 * 7)}.ln.b2{bottom:calc(var(--cw) / 406 * 60);height:calc(var(--cw) / 406 * 4)}
+.ln.v{top:calc(var(--cw) / 406 * 450);bottom:calc(var(--cw) / 406 * 31)}
+.ln.v.l1{left:calc(var(--cw) / 406 * 43);width:calc(var(--cw) / 406 * 7)}.ln.v.l2{left:calc(var(--cw) / 406 * 71);width:calc(var(--cw) / 406 * 5)}
+.ln.v.r1{right:calc(var(--cw) / 406 * 43);width:calc(var(--cw) / 406 * 7)}.ln.v.r2{right:calc(var(--cw) / 406 * 71);width:calc(var(--cw) / 406 * 5)}
+.ln.v.l2,.ln.v.r2{bottom:calc(var(--cw) / 406 * 60)}
+.ln.b2{left:calc(var(--cw) / 406 * 71);right:calc(var(--cw) / 406 * 71)}.ln.b1{left:calc(var(--cw) / 406 * 43);right:calc(var(--cw) / 406 * 43)}
+.hero .brand{position:relative;display:block}
+.hero h1{font:inherit;margin:0}
+.hero .bj{display:block;font:700 clamp(2.4rem,8vw,4rem)/1 "Cinzel",Georgia,"Times New Roman",serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff1b8 0%,#f2c75c 45%,#b9822a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(70,10,10,.55))}
+.hero .ct{display:inline-block;margin-top:6px;padding:4px 18px;font:700 clamp(1rem,3vw,1.5rem)/1.2 "Cinzel",Georgia,"Times New Roman",serif;letter-spacing:.03em;color:#fff;background:rgba(110,8,18,.55)}
+.hero .tag{color:#ffe3b8;margin:16px auto 0;max-width:40ch}
+.hero .cta{justify-content:center}
+.hero .btn.p{background:linear-gradient(180deg,#ffd978,#e2a93a);color:#4a0d0d;border-color:#e2b65a}
+.hero .btn.s{background:transparent;color:#fff;border-color:#e2b65a}
+@media (max-width:640px){.frame{--cw:56px}header.hero{padding:40px 34px 36px}}
 .brand{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .mark{font-family:var(--han);font-weight:700;font-size:clamp(3.2rem,12vw,5.5rem);line-height:1;color:var(--red-ink);background:var(--red);border-radius:6px;padding:.12em .16em;letter-spacing:.04em;transform:rotate(-2deg)}
 h1{font:700 clamp(2rem,6vw,3.4rem)/1.05 var(--display);margin:0;text-wrap:balance}
@@ -69,10 +87,6 @@ h2{font:700 1.6rem var(--display);margin:0 0 6px}
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .filters .search{flex:1 1 220px;margin:0;min-width:0}
 .filters select.search{flex:0 1 200px;max-width:100%}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center}
-.hero .brand{grid-column:1;grid-row:2}.hero .cta{grid-column:2;grid-row:2}
-.shopimg{grid-column:1/-1;grid-row:1;display:block;width:100%;height:auto;border-radius:12px;border:4px solid #ffc83d;box-shadow:0 10px 24px rgba(0,0,0,.3);margin-bottom:16px}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .brand,.hero .cta,.shopimg{grid-column:1;grid-row:1}.hero .brand{grid-row:2}.hero .cta{grid-row:3}}
 .none{color:var(--muted);margin:0}
 .hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .dish{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
@@ -109,17 +123,16 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
 
 <div class="wrap">
   <header class="hero">
+    <div class="frame" aria-hidden="true">
+      <img class="corner tl" src="img/corner.png" alt="">
+      <img class="corner tr" src="img/corner.png" alt="">
+      <i class="ln h1"></i><i class="ln h2"></i><i class="ln b1"></i><i class="ln b2"></i>
+      <i class="ln v l1"></i><i class="ln v l2"></i><i class="ln v r1"></i><i class="ln v r2"></i>
+    </div>
     <div class="brand">
-      <div>
-        <h1>Beijing Chinese Takeaway</h1>
-        <p class="tag">Freshly cooked, ready when we say it will be. Collection or delivery.</p>
-      </div>
+      <h1><span class="bj">BEIJING</span><span class="ct">CHINESE TAKEAWAY</span></h1>
+      <p class="tag">Freshly cooked, ready when we say it will be. Collection or delivery.</p>
     </div>
-    <div class="cta">
-      <a class="btn p" href="#order">Order on WhatsApp</a>
-      <a class="btn s" href="#hot">See the favourites</a>
-    </div>
-    <img class="shopimg" src="img/cover.webp" width="1568" height="597" alt="Beijing Chinese Takeaway, Crowthorne. Now ordering online. A drawing of the High Street shops under a blue sky.">
   </header>
 
   <div class="facts" role="list">
