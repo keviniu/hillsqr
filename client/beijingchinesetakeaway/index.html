@@ -27,7 +27,7 @@ body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);margin:
 .wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .sample{background:var(--ink);color:var(--paper);font-size:.8rem;text-align:center;padding:6px 16px}
 body{background-image:radial-gradient(ellipse 80% 420px at 50% 0,var(--glow),transparent)}
-header.hero{padding-block:40px 36px;background:#b3182a;box-shadow:0 0 0 100vmax #b3182a;clip-path:inset(0 -100vmax);margin-bottom:8px}
+header.hero{padding-block:24px 28px;background:#b3182a;box-shadow:0 0 0 100vmax #b3182a;clip-path:inset(0 -100vmax);margin-bottom:8px}
 .hero .mark{background:#ffc83d;color:#5a1010}
 .hero h1{color:#fff}
 .hero .tag{color:#ffe3b8}
@@ -69,10 +69,10 @@ h2{font:700 1.6rem var(--display);margin:0 0 6px}
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .filters .search{flex:1 1 220px;margin:0;min-width:0}
 .filters select.search{flex:0 1 200px;max-width:100%}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:8px 32px;align-items:center}
-.hero .brand,.hero .cta{grid-column:1}
-.shopimg{grid-column:2;grid-row:1/span 2;display:block;width:100%;height:auto;border-radius:12px;border:4px solid #ffc83d;box-shadow:0 10px 24px rgba(0,0,0,.3)}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .brand,.hero .cta,.shopimg{grid-column:1;grid-row:auto}.shopimg{margin-top:20px;max-width:440px;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center}
+.hero .brand{grid-column:1;grid-row:2}.hero .cta{grid-column:2;grid-row:2}
+.shopimg{grid-column:1/-1;grid-row:1;display:block;width:100%;height:auto;border-radius:12px;border:4px solid #ffc83d;box-shadow:0 10px 24px rgba(0,0,0,.3);margin-bottom:16px}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .brand,.hero .cta,.shopimg{grid-column:1;grid-row:1}.hero .brand{grid-row:2}.hero .cta{grid-row:3}}
 .none{color:var(--muted);margin:0}
 .hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .dish{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
@@ -119,54 +119,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
       <a class="btn p" href="#order">Order on WhatsApp</a>
       <a class="btn s" href="#hot">See the favourites</a>
     </div>
-    <svg class="shopimg" viewBox="0 0 936 560" role="img" aria-label="Drawing of the Beijing Chinese Takeaway shopfront at 239 High Street" stroke-linejoin="round" stroke-linecap="round">
-<defs>
-<pattern id="scal" width="28" height="22" patternUnits="userSpaceOnUse"><circle cx="14" cy="0" r="14" fill="#f7efdc" stroke="#b99f6b" stroke-width="2"/></pattern>
-</defs>
-<rect width="936" height="560" fill="#f1e6d2"/>
-<rect x="40" y="22" width="856" height="104" rx="6" fill="#efe0b8" stroke="#8a6a3d" stroke-width="5"/>
-<g font-family="Georgia,'Times New Roman',serif" fill="#c0392b">
-<text x="468" y="82" font-size="58" text-anchor="middle" letter-spacing="3" font-weight="700">BEIJING</text>
-<text x="468" y="110" font-size="17" text-anchor="middle" letter-spacing="1" font-weight="700">CHINESE FOOD TO TAKEAWAY</text>
-<text x="70" y="104" font-size="22" font-weight="700">239 High Street</text>
-<text x="866" y="104" font-size="22" text-anchor="end" font-weight="700">Tel: 01344 780 777</text></g>
-<rect x="58" y="140" width="820" height="410" fill="#fbf7ee" stroke="#8a6a3d" stroke-width="4"/>
-<!-- left window -->
-<rect x="80" y="166" width="196" height="292" fill="#cfe4e8" stroke="#5a3a2a" stroke-width="4"/>
-<path d="M80 300l196-110v-24H80z" fill="#fff" opacity=".28"/>
-<rect x="80" y="166" width="196" height="40" fill="url(#scal)"/>
-<rect x="80" y="166" width="196" height="12" fill="#f7efdc" stroke="#b99f6b" stroke-width="2"/>
-<g><path d="M150 458v-60h70v60z" fill="#c8693c" stroke="#5a3a2a" stroke-width="3"/>
-<path d="M185 398c-30-30-40-60-20-90 20 20 28 50 20 90zM185 398c10-40 34-64 56-70-6 32-22 58-56 70zM185 398c-40-14-60-34-62-60 28 6 52 26 62 60z" fill="#4e8a4a" stroke="#2f5a2c" stroke-width="3"/></g>
-<!-- door -->
-<rect x="296" y="184" width="124" height="312" fill="#7a1f2b" stroke="#4a0f18" stroke-width="5"/>
-<rect x="314" y="204" width="88" height="226" fill="#cfe4e8" stroke="#4a0f18" stroke-width="4"/>
-<path d="M314 330l88-60v-66h-88z" fill="#fff" opacity=".28"/>
-<rect x="314" y="446" width="88" height="34" rx="3" fill="#6a1823" stroke="#4a0f18" stroke-width="3"/>
-<circle cx="412" cy="340" r="6" fill="#ffc83d" stroke="#8a6a3d" stroke-width="2"/>
-<rect x="290" y="494" width="136" height="14" fill="#8a6a45" stroke="#5a3a2a" stroke-width="3"/>
-<!-- right window -->
-<rect x="446" y="166" width="420" height="292" fill="#cfe4e8" stroke="#5a3a2a" stroke-width="4"/>
-<path d="M446 330l260-164H446z" fill="#fff" opacity=".28"/>
-<rect x="446" y="166" width="420" height="40" fill="url(#scal)"/>
-<rect x="446" y="166" width="420" height="12" fill="#f7efdc" stroke="#b99f6b" stroke-width="2"/>
-<g stroke="#5a3a2a" stroke-width="3">
-<rect x="506" y="298" width="148" height="106" fill="#f7f0d8"/>
-<rect x="668" y="298" width="152" height="106" fill="#f7f0d8"/>
-<rect x="780" y="298" width="40" height="106" fill="#f3b86a"/></g>
-<g fill="none" stroke="#8a6a3d" stroke-width="2.5">
-<circle cx="533" cy="318" r="10" stroke="#c0392b"/><path d="M552 312h72M552 324h56M520 346h28M580 346h28M520 366h28M580 366h28M520 386h28M580 386h28"/>
-<path d="M680 312h92M680 324h92M680 336h92M680 348h92M680 360h92M680 372h92M680 384h92M788 312h24M788 330h24M788 348h24M788 366h24"/></g>
-<path d="M448 456c14-26 34-28 44-10 10-22 36-24 48-4 12-18 36-18 46 2 12-22 40-22 50 0 12-20 40-20 50 2 10-18 36-18 46 2 14-20 40-18 50 4 8-12 22-14 38-4v12z" fill="#4e8a4a" stroke="#2f5a2c" stroke-width="3"/>
-<g fill="#d8412a" stroke="#8f1f1b" stroke-width="2"><circle cx="500" cy="444" r="7"/><circle cx="580" cy="440" r="7"/><circle cx="660" cy="446" r="7"/><circle cx="740" cy="442" r="7"/><circle cx="820" cy="446" r="7"/></g>
-<!-- sills + marble -->
-<rect x="70" y="458" width="214" height="14" fill="#fff" stroke="#5a3a2a" stroke-width="3"/>
-<rect x="436" y="458" width="442" height="14" fill="#fff" stroke="#5a3a2a" stroke-width="3"/>
-<g fill="#33503f" stroke="#1f2a33" stroke-width="4"><rect x="72" y="472" width="206" height="68"/><rect x="436" y="472" width="442" height="68"/></g>
-<g fill="none" stroke="#a8c0b0" stroke-width="3" opacity=".6"><path d="M90 520c30-30 60 10 90-20s50-6 80-18M110 488c20 10 30 28 50 22M460 520c60-30 90 10 150-16s100 6 150-14M520 486c30 16 50 30 80 20M700 530c40-20 80 0 160-24"/></g>
-<g fill="#1f2a33"><rect x="120" y="478" width="40" height="10" rx="2"/><rect x="570" y="478" width="40" height="10" rx="2"/><rect x="740" y="478" width="40" height="10" rx="2"/></g>
-<rect x="0" y="540" width="936" height="20" fill="#1f2a33"/>
-</svg>
+    <img class="shopimg" src="img/cover.webp" width="1568" height="597" alt="Beijing Chinese Takeaway, Crowthorne. Now ordering online. A drawing of the High Street shops under a blue sky.">
   </header>
 
   <div class="facts" role="list">
