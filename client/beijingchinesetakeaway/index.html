@@ -107,6 +107,12 @@ h2{font:700 1.6rem var(--display);margin:0 0 6px}
 .order .btn.p{background:#fff;color:#e8202a;border-color:#fff}
 footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
 .phones{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:3px solid var(--red);margin-top:32px}
+.tabs button,.tabs a{font:700 1.05rem var(--display);padding:10px 18px;border:2px solid var(--red);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);color:var(--red);cursor:pointer;text-decoration:none}
+.tabs [aria-selected="true"]{background:var(--red);color:#fff}
+.tabs a{margin-left:auto}
+.tabs :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#hot,#menu{padding-top:24px}
 </style>
 <style>[hidden]{display:none!important}</style>
 </head>
@@ -136,7 +142,13 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
     <div class="fact" role="listitem"><b>Call us</b><span class="phones">01344 780 777</span><small class="phones">or 01344 780 245</small></div>
   </div>
 
-  <section id="hot">
+  <nav class="tabs" role="tablist" aria-label="Page sections">
+    <button type="button" role="tab" aria-selected="true" aria-controls="hot" data-tab="hot">Hot favourites</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="menu" data-tab="menu">Menu</button>
+    <a href="http://www.beijingchinesetakeaway.uk/" target="_blank" rel="noopener">Old site</a>
+  </nav>
+
+  <section id="hot" role="tabpanel">
     <h2>Hot favourites</h2>
     <p class="lead">The three dishes our customers order most.</p>
     <div class="hot">
@@ -155,7 +167,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
     </div>
   </section>
 
-  <section id="menu">
+  <section id="menu" role="tabpanel" hidden>
     <h2>A taste of the menu</h2>
     <p class="lead">Showing beef dishes to start. Search for anything else. Prices here are samples; the real prices are on the WhatsApp menu.</p>
     <div class="filters">
@@ -259,5 +271,11 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem}
   <footer>Beijing Chinese Takeaway. Open Tuesday to Sunday, 5 pm to 10 pm. Closed Mondays.</footer>
 </div>
 
+  <script>
+  // Tabs: show Hot favourites or Menu.
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach((x) => { const on = x === b; x.setAttribute("aria-selected", on); document.getElementById(x.dataset.tab).hidden = !on; });
+  }));
+  </script>
 </body>
 </html>
